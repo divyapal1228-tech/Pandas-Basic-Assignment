@@ -1,0 +1,107 @@
+Question 1:-
+import pandas as pd
+
+data = [4, 8, 15, 16, 23, 42]
+series = pd.Series(data)
+print(series)
+
+Question 2:-
+import pandas as pd
+
+# Create a list with 10 elements
+my_list = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+# Apply pandas.Series function on the list
+series_from_list = pd.Series(my_list)
+
+# Print the series
+print(series_from_list)
+
+Question:-3
+import pandas as pd
+
+data = {
+    'Name': ['Alice', 'Bob', 'Claire'],
+    'Age': [25, 30, 27],
+    'Gender': ['Female', 'Male', 'Female']
+}
+df = pd.DataFrame(data)
+print(df)
+
+Question 4:-
+A DataFrame in pandas is a two-dimensional, size-mutable, and potentially heterogeneous tabular data structure with labeled axes (rows and columns). Think of it as a spreadsheet or a SQL table. It can be thought of as a dictionary of Series objects where each Series represents a column.
+
+Pandas Series Example:
+import pandas as pd
+# Creating a Series of ages
+ages = pd.Series([25, 30, 27, 35], name='Age')
+print("\n--- Pandas Series ---")
+print(ages)
+print(f"Type of 'ages': {type(ages)}")
+print(f"Dimensions of 'ages': {ages.ndim}")
+
+Pandas DataFrame Example:
+import pandas as pd
+# Creating a DataFrame from a dictionary
+data = {
+    'Name': ['Alice', 'Bob', 'Claire', 'David'],
+    'Age': [25, 30, 27, 35],
+    'City': ['New York', 'London', 'Paris', 'Tokyo']
+}
+df = pd.DataFrame(data)
+print("\n--- Pandas DataFrame ---")
+print(df)
+print(f"Type of 'df': {type(df)}")
+print(f"Dimensions of 'df': {df.ndim}")
+
+Question 5:-
+Essential Data Manipulation Functions
+1. df.groupby(): This is used to group rows based on the unique values in one or more columns. It's often followed by an aggregation function.
+2. df.loc[] and df.iloc[]: These are the primary ways to select data. df.loc[] selects based on labels (column names, index names), while df.iloc[] selects based on integer positions.
+3. df.dropna(): This cleans your data by removing rows or columns that contain missing values ($\text{NaN}$).
+4. df.fillna(): This handles missing data by letting you replace missing values ($\text{NaN}$) with a specified value (like 0, the mean, or the median).
+5. df.sort_values(): This reorders the rows of your DataFrame based on the values in one or more columns.
+6. df['new_col'] = ...: This is the simple way to create a new column or modify an existing one by assigning an array or a Series. 
+
+Example: Using df.groupby()You might use df.groupby() when you have a list of individual customer transactions and you want to summarize their spending.Scenario: Suppose you have a DataFrame named transactions with columns 'CustomerID' and 'Purchase_Amount'. You want to know the total amount spent by each customer.
+
+Question 6:-
+Mutability refers to the ability of an object to be changed after it has been created.
+    Series: A Series is a one-dimensional labeled array. Its values are mutable, meaning you can change the elements at specific indices.
+    DataFrame: A DataFrame is a two-dimensional labeled data structure with columns of potentially different types. A DataFrame is mutable in both its values and itself size. You can modify the data within the cells, add new columns, or delete existing columns after the DataFrame is created.
+    Panel (Deprecated): The Panel object was a 3-dimensional data structure. Although it was technically possible to mutate its contents, the object itself is   considered legacy and has been removed from modern versions of Pandas (since 1.0.0). For theoretical purposes, it was designed to hold mutable data, but its use is entirely superseded by using a MultiIndex DataFrame or xarray.
+
+Question 7:-
+import pandas as pd
+
+1. Create individual Series
+#Each Series will represent a column in our DataFrame
+names_series = pd.Series(['Alice', 'Bob', 'Charlie', 'Diana'], name='Student Name')
+ages_series = pd.Series([22, 23, 21, 24], name='Age')
+majors_series = pd.Series(['Computer Science', 'Physics', 'Mathematics', 'Biology'], name='Major')
+
+print("--- Individual Series ---")
+print(names_series)
+print("\n")
+print(ages_series)
+print("\n")
+print(majors_series)
+
+2. Combine the Series into a dictionary
+#The dictionary keys will become the DataFrame column names
+data = {
+    'Name': names_series,
+    'Student Age': ages_series,
+    'Department': majors_series
+}
+
+3. Create the DataFrame from the dictionary of Series
+students_df = pd.DataFrame(data)
+
+print("\n--- Resulting DataFrame ---")
+print(students_df)
+
+### Explanation:
+1.Individual Series Creation: We first create three separate `pd.Series` objects: `names_series`, `ages_series`, and `majors_series`. Each `Series` is given a `name` attribute, which can be useful but isn't strictly necessary for DataFrame creation from a dictionary.
+2.Dictionary of Series: We then create a Python dictionary called `data`. The keys of this dictionary (`'Name'`, `'Student Age'`, `'Department'`) are the desired column headers for our DataFrame. The values of the dictionary are the `pd.Series` objects we created earlier.
+3.DataFrame Creation: Finally, we pass this `data` dictionary to the `pd.DataFrame()` constructor. Pandas automatically aligns the data from each Series based on their indices (if present, otherwise by position) to form the rows and columns of the DataFrame. The dictionary keys become the column names, and the Series data populate those columns.
